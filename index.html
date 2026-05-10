@@ -288,65 +288,13 @@ select option { background: #fff; color: var(--text); }
 }
 .dt-chip:hover { border-color: var(--primary); color: var(--primary); background: #eef4fd; }
 
-/* AUTO BADGE */
-.auto-badge {
-  font-size: 9px; font-weight: 700; letter-spacing: .05em;
-  padding: 2px 7px; border-radius: 4px;
-  background: #d4edda; color: #1a7a3c; border: 1px solid #a5d6a7;
-  margin-left: 4px; animation: fadeIn .3s ease;
+/* AUTO-FILLED FIELDS */
+.auto-field {
+  background: #f0f9f0 !important;
+  border-color: #a5d6a7 !important;
+  color: #2e7d32 !important;
+  font-weight: 600 !important;
 }
-
-/* SELECT WRAP */
-.sel-wrap { display: flex; flex-direction: column; gap: 8px; }
-
-/* PILLS */
-.sel-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.pill {
-  font-family: var(--font); font-size: 11px; font-weight: 700;
-  padding: 5px 12px; border-radius: 7px; cursor: pointer;
-  border: 1.5px solid var(--border); background: var(--surface2);
-  color: var(--text2); transition: all .15s; letter-spacing: .02em;
-}
-.pill:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-.pill.active { border-style: solid; }
-
-.pill-E        { border-color: #a5d6a7; color: #1b5e20; }
-.pill-E:hover  { background: #e8f5e9; }
-.pill-E.active { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; box-shadow: 0 0 0 2px rgba(46,125,50,.15); }
-
-.pill-M        { border-color: #ffcc80; color: #bf360c; }
-.pill-M:hover  { background: #fff3e0; }
-.pill-M.active { background: #fff3e0; border-color: #e65100; color: #bf360c; box-shadow: 0 0 0 2px rgba(230,81,0,.15); }
-
-.pill-P        { border-color: #90caf9; color: #0d47a1; }
-.pill-P:hover  { background: #e3f2fd; }
-.pill-P.active { background: #e3f2fd; border-color: #1565c0; color: #0d47a1; box-shadow: 0 0 0 2px rgba(21,101,192,.15); }
-
-.pill-U        { border-color: #ce93d8; color: #4a148c; }
-.pill-U:hover  { background: #f3e5f5; }
-.pill-U.active { background: #f3e5f5; border-color: #6a1b9a; color: #4a148c; box-shadow: 0 0 0 2px rgba(106,27,154,.15); }
-
-.pill-Pl        { border-color: #b0bec5; color: #263238; }
-.pill-Pl:hover  { background: #eceff1; }
-.pill-Pl.active { background: #eceff1; border-color: #455a64; color: #263238; box-shadow: 0 0 0 2px rgba(69,90,100,.15); }
-
-.pill-Un        { border-color: #ef9a9a; color: #b71c1c; }
-.pill-Un:hover  { background: #ffebee; }
-.pill-Un.active { background: #ffebee; border-color: #c62828; color: #b71c1c; box-shadow: 0 0 0 2px rgba(198,40,40,.15); }
-
-.pill-Sh        { border-color: #ffe082; color: #e65100; }
-.pill-Sh:hover  { background: #fff8e1; }
-.pill-Sh.active { background: #fff8e1; border-color: #f57f17; color: #e65100; box-shadow: 0 0 0 2px rgba(245,127,23,.15); }
-
-/* colored select when value chosen */
-select.val-E { background-color: #e8f5e9; border-color: #2e7d32; color: #1b5e20; font-weight:700; }
-select.val-M { background-color: #fff3e0; border-color: #e65100; color: #bf360c; font-weight:700; }
-select.val-P { background-color: #e3f2fd; border-color: #1565c0; color: #0d47a1; font-weight:700; }
-select.val-U { background-color: #f3e5f5; border-color: #6a1b9a; color: #4a148c; font-weight:700; }
-select.val-Pl{ background-color: #eceff1; border-color: #455a64; color: #263238; font-weight:700; }
-select.val-Un{ background-color: #ffebee; border-color: #c62828; color: #b71c1c; font-weight:700; }
-select.val-Sh{ background-color: #fff8e1; border-color: #f57f17; color: #e65100; font-weight:700; }
-
 
 /* SECTION DIVIDER */
 .sec-div { display:flex; align-items:center; gap:10px; margin:22px 0 18px; }
@@ -593,47 +541,15 @@ select.val-Sh{ background-color: #fff8e1; border-color: #f57f17; color: #e65100;
         </div>
       </div>
 
-      <!-- AUTO-FILLED + EDITABLE FIELDS -->
+      <!-- AUTO-FILLED FIELDS from Sheet2 -->
       <div class="row c2">
         <div class="field">
-          <label>
-            Type of Breakdown <span class="req">*</span>
-            <span class="auto-badge" id="bkAutoBadge" style="display:none">⚡ Auto</span>
-          </label>
-          <div class="sel-wrap">
-            <select id="fBreakdownType" onchange="onBreakdownChange()">
-              <option value="">— Select type —</option>
-              <option value="Electrical">⚡ Electrical</option>
-              <option value="Mechanical">🔧 Mechanical</option>
-              <option value="Process">⚙️ Process</option>
-              <option value="Utility">🔌 Utility</option>
-            </select>
-            <div class="sel-pills" id="bkPills">
-              <button type="button" class="pill pill-E" onclick="pickBreakdown('Electrical')">⚡ Electrical</button>
-              <button type="button" class="pill pill-M" onclick="pickBreakdown('Mechanical')">🔧 Mechanical</button>
-              <button type="button" class="pill pill-P" onclick="pickBreakdown('Process')">⚙️ Process</button>
-              <button type="button" class="pill pill-U" onclick="pickBreakdown('Utility')">🔌 Utility</button>
-            </div>
-          </div>
+          <label>Type of Breakdown <span style="font-size:9px;color:var(--success);font-weight:700;margin-left:4px">AUTO</span></label>
+          <input type="text" id="fBreakdownType" placeholder="Auto-filled from Sheet2" readonly class="auto-field" style="cursor:default" />
         </div>
         <div class="field">
-          <label>
-            Type of Maintenance <span class="req">*</span>
-            <span class="auto-badge" id="mxAutoBadge" style="display:none">⚡ Auto</span>
-          </label>
-          <div class="sel-wrap">
-            <select id="fMaintenanceType" onchange="onMaintenanceChange()">
-              <option value="">— Select type —</option>
-              <option value="Planned">📅 Planned</option>
-              <option value="Unplanned">🚨 Unplanned</option>
-              <option value="Shutdown">🛑 Shutdown</option>
-            </select>
-            <div class="sel-pills" id="mxPills">
-              <button type="button" class="pill pill-Pl" onclick="pickMaintenance('Planned')">📅 Planned</button>
-              <button type="button" class="pill pill-Un" onclick="pickMaintenance('Unplanned')">🚨 Unplanned</button>
-              <button type="button" class="pill pill-Sh" onclick="pickMaintenance('Shutdown')">🛑 Shutdown</button>
-            </div>
-          </div>
+          <label>Type of Maintenance <span style="font-size:9px;color:var(--success);font-weight:700;margin-left:4px">AUTO</span></label>
+          <input type="text" id="fMaintenanceType" placeholder="Auto-filled from Sheet2" readonly class="auto-field" style="cursor:default" />
         </div>
       </div>
 
@@ -804,8 +720,8 @@ async function loadSheetData() {
     const total = mcblN + xclN;
 
     sheetLoaded = true;
-    setBannerState('ok', `✅ Loaded — ${total} reasons ready`, `(MCBL: ${mcblN} · XCL: ${xclN})`);
-    setTopStatus('ok', `Sheet2: ${total} reasons`);
+    setBannerState('ok', `✅ loaded`);
+
     document.getElementById('mcblCount').textContent = `${mcblN} reasons`;
     document.getElementById('xclCount').textContent  = `${xclN} reasons`;
 
@@ -818,7 +734,7 @@ async function loadSheetData() {
       '⚠ Could not load',
       err.message
     );
-    setTopStatus('err', 'Sheet offline');
+    setTopStatus('err', '');
     /* Fallback to hardcoded problems */
     loadFallback();
   }
@@ -1004,61 +920,13 @@ function setupReasonAC(list) {
   function close()  { drop.classList.remove('open'); idx=-1; }
 }
 
-/* breakdown type class map */
-const BK_CLASS  = { Electrical:'val-E', Mechanical:'val-M', Process:'val-P', Utility:'val-U' };
-const MX_CLASS  = { Planned:'val-Pl', Unplanned:'val-Un', Shutdown:'val-Sh' };
-const PILL_BK   = { Electrical:'pill-E', Mechanical:'pill-M', Process:'pill-P', Utility:'pill-U' };
-const PILL_MX   = { Planned:'pill-Pl', Unplanned:'pill-Un', Shutdown:'pill-Sh' };
-
 function setAutoFields(bkType, mType) {
-  applyBreakdown(bkType, true);
-  applyMaintenance(mType, true);
+  document.getElementById('fBreakdownType').value   = bkType  || '';
+  document.getElementById('fMaintenanceType').value = mType   || '';
 }
 function clearAutoFields() {
-  applyBreakdown('', false);
-  applyMaintenance('', false);
-}
-
-/* ── Breakdown ── */
-function pickBreakdown(val) { applyBreakdown(val, false); }
-function onBreakdownChange() {
-  const val = document.getElementById('fBreakdownType').value;
-  applyBreakdown(val, false);
-}
-function applyBreakdown(val, isAuto) {
-  const sel   = document.getElementById('fBreakdownType');
-  const badge = document.getElementById('bkAutoBadge');
-  sel.value   = val || '';
-  /* color the select */
-  sel.className = val ? BK_CLASS[val] || '' : '';
-  /* pills */
-  document.querySelectorAll('#bkPills .pill').forEach(p => p.classList.remove('active'));
-  if (val) {
-    const cls = PILL_BK[val];
-    if (cls) document.querySelector(`#bkPills .${cls}`)?.classList.add('active');
-  }
-  badge.style.display = (val && isAuto) ? 'inline-block' : 'none';
-  updateProgress();
-}
-
-/* ── Maintenance ── */
-function pickMaintenance(val) { applyMaintenance(val, false); }
-function onMaintenanceChange() {
-  const val = document.getElementById('fMaintenanceType').value;
-  applyMaintenance(val, false);
-}
-function applyMaintenance(val, isAuto) {
-  const sel   = document.getElementById('fMaintenanceType');
-  const badge = document.getElementById('mxAutoBadge');
-  sel.value   = val || '';
-  sel.className = val ? MX_CLASS[val] || '' : '';
-  document.querySelectorAll('#mxPills .pill').forEach(p => p.classList.remove('active'));
-  if (val) {
-    const cls = PILL_MX[val];
-    if (cls) document.querySelector(`#mxPills .${cls}`)?.classList.add('active');
-  }
-  badge.style.display = (val && isAuto) ? 'inline-block' : 'none';
-  updateProgress();
+  document.getElementById('fBreakdownType').value   = '';
+  document.getElementById('fMaintenanceType').value = '';
 }
 
 function acClear(inputId, hiddenId) {
