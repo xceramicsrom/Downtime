@@ -76,22 +76,6 @@ body {
 }
 .topbar-date { font-size: 12px; color: rgba(255,255,255,.7); font-family: var(--mono); }
 
-/* SHEET STATUS BADGE */
-.sheet-status {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 700; letter-spacing: .05em;
-  text-transform: uppercase; padding: 4px 10px;
-  border-radius: 99px; border: 1px solid rgba(255,255,255,.25);
-  color: rgba(255,255,255,.85); transition: all .3s;
-}
-.sheet-status.loading { color: #b3d4ff; }
-.sheet-status.ok      { color: #6ef08a; border-color: rgba(110,240,138,.4); }
-.sheet-status.err     { color: #ff9a9a; border-color: rgba(255,154,154,.4); }
-.sheet-status-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: currentColor;
-}
-.sheet-status.loading .sheet-status-dot { animation: pulse 1s infinite; }
-
 /* WRAPPER */
 .wrapper {
   width: 100%; max-width: 900px;
@@ -131,32 +115,6 @@ h1 em { font-style: normal; color: var(--primary); }
 }
 .card-header-text h2 { font-size: 15px; font-weight: 700; color: var(--text); }
 .card-header-text p  { font-size: 12px; color: var(--text3); margin-top: 2px; }
-
-/* SHEET INFO BANNER */
-.sheet-banner {
-  background: linear-gradient(135deg, #eef7ee 0%, #f5fff5 100%);
-  border: 1px solid #c3e6c3;
-  border-radius: 9px;
-  padding: 10px 16px;
-  margin-bottom: 20px;
-  display: flex; align-items: center; gap: 10px;
-  font-size: 12px; color: #2d6a2d; font-weight: 600;
-  animation: fadeDown .4s ease;
-}
-.sheet-banner.loading {
-  background: linear-gradient(135deg, #eef4fd 0%, #f5f9ff 100%);
-  border-color: var(--border); color: var(--text3);
-}
-.sheet-banner.error {
-  background: #fff5f5; border-color: #ffcdd2; color: #c62828;
-}
-.sheet-banner-icon { font-size: 16px; flex-shrink: 0; }
-.sheet-banner-spin {
-  width: 14px; height: 14px; border: 2px solid var(--border);
-  border-top-color: var(--primary); border-radius: 50%;
-  animation: spin .8s linear infinite; flex-shrink: 0;
-}
-
 .card-body { padding: 28px; }
 
 /* GRID */
@@ -175,12 +133,6 @@ h1 em { font-style: normal; color: var(--primary); }
 .field { display: flex; flex-direction: column; gap: 6px; }
 label  { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text2); display: flex; align-items: center; gap: 5px; }
 label .req { color: var(--danger); font-size: 14px; line-height: 1; }
-label .src-tag {
-  font-size: 9px; font-weight: 700; letter-spacing: .06em;
-  padding: 2px 6px; border-radius: 4px;
-  background: #dbeaff; color: var(--primary); border: 1px solid #b3d0f7;
-  margin-left: 4px;
-}
 
 input[type=text], input[type=date], input[type=number], select {
   font-family: var(--font); font-size: 14px; font-weight: 500;
@@ -226,7 +178,6 @@ select option { background: #fff; color: var(--text); }
 .plant-card.selected::after { content:'✓'; position:absolute; top:8px; right:10px; font-size:12px; font-weight:800; color:var(--primary); }
 .pc-name { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: .02em; }
 .pc-sub  { font-size: 10px; font-weight: 600; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: .06em; }
-.pc-count { font-size: 10px; font-weight: 700; color: var(--primary); margin-top: 5px; }
 .plant-card.selected .pc-name { color: var(--primary); }
 
 /* AUTOCOMPLETE */
@@ -258,20 +209,6 @@ select option { background: #fff; color: var(--text); }
 .ac-item:last-child { border-bottom: none; }
 .ac-item:hover, .ac-item.hi { background: #eef4fd; color: var(--primary); }
 .ac-item .hl { color: var(--primary); font-weight: 700; }
-
-/* AC item with extra info (breakdown type) */
-.ac-item-main { font-size: 13px; font-weight: 500; }
-.ac-item-sub  { font-size: 10px; color: var(--text3); font-weight: 600; margin-top: 2px; display: flex; gap: 6px; }
-.ac-tag {
-  display: inline-block; padding: 1px 6px; border-radius: 4px;
-  font-size: 9px; font-weight: 700; letter-spacing: .04em;
-}
-.ac-tag.Mechanical  { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
-.ac-tag.Electrical  { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
-.ac-tag.Process     { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
-.ac-tag.Planned     { background: #f3e5f5; color: #6a1b9a; border: 1px solid #ce93d8; }
-.ac-tag.Unplanned   { background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; }
-
 .ac-empty { padding: 16px; text-align: center; font-size: 12px; color: var(--text3); }
 .hint { font-size: 11px; color: #aab8cc; margin-top: -1px; }
 
@@ -288,14 +225,6 @@ select option { background: #fff; color: var(--text); }
 }
 .dt-chip:hover { border-color: var(--primary); color: var(--primary); background: #eef4fd; }
 
-/* AUTO-FILLED FIELDS */
-.auto-field {
-  background: #f0f9f0 !important;
-  border-color: #a5d6a7 !important;
-  color: #2e7d32 !important;
-  font-weight: 600 !important;
-}
-
 /* SECTION DIVIDER */
 .sec-div { display:flex; align-items:center; gap:10px; margin:22px 0 18px; }
 .sec-div-line { flex:1; height:1px; background:var(--border); }
@@ -307,7 +236,7 @@ select option { background: #fff; color: var(--text); }
   background: var(--surface2);
   border-bottom: 1px solid var(--border);
   display: grid;
-  grid-template-columns: 70px 85px 145px 145px 1fr 65px 65px 36px;
+  grid-template-columns: 70px 85px 155px 155px 1fr 80px 36px;
 }
 .th { padding: 9px 11px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); border-right: 1px solid var(--border); white-space: nowrap; }
 .th:last-child { border-right: none; }
@@ -316,10 +245,10 @@ select option { background: #fff; color: var(--text); }
 .table-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 .entry-row {
   display: grid;
-  grid-template-columns: 70px 85px 145px 145px 1fr 65px 65px 36px;
+  grid-template-columns: 70px 85px 155px 155px 1fr 80px 36px;
   border-bottom: 1px solid var(--bg2);
   animation: fadeIn .2s ease;
-  min-width: 700px;
+  min-width: 600px;
 }
 .entry-row:last-child { border-bottom: none; }
 .entry-row:nth-child(even) { background: var(--surface2); }
@@ -338,7 +267,7 @@ select option { background: #fff; color: var(--text); }
 .del-btn:hover { color:var(--danger); }
 .empty-row { padding:28px; text-align:center; font-size:13px; color:var(--text3); }
 
-/* BUTTONS */
+/* BUTTONS — all same size */
 .btn-row { display:flex; gap:10px; margin-top:22px; }
 .btn-reset, .btn-add, .btn-submit {
   flex: 1;
@@ -362,12 +291,14 @@ select option { background: #fff; color: var(--text); }
   color: var(--text2);
 }
 .btn-reset:hover { border-color: var(--danger); color: var(--danger); background: #fff5f5; }
+
 .btn-add {
   background: var(--surface2);
   border: 1.5px dashed var(--primary);
   color: var(--primary);
 }
 .btn-add:hover { background: #eef4fd; border-style: solid; }
+
 .btn-submit {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary2) 100%);
   color: #fff;
@@ -376,16 +307,6 @@ select option { background: #fff; color: var(--text); }
 .btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(24,119,242,.45); }
 .btn-submit:active { transform:none; }
 .btn-submit.loading { opacity:.65; pointer-events:none; }
-
-/* RELOAD BTN */
-.btn-reload {
-  font-family: var(--font); font-size: 11px; font-weight: 700;
-  padding: 5px 12px; border-radius: 6px; cursor: pointer;
-  border: 1.5px solid var(--border); background: var(--surface2);
-  color: var(--text3); transition: all .2s; letter-spacing: .04em;
-  display: flex; align-items: center; gap: 5px;
-}
-.btn-reload:hover { border-color: var(--primary); color: var(--primary); background: #eef4fd; }
 
 /* ENTRY META */
 .entry-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
@@ -427,12 +348,8 @@ select option { background: #fff; color: var(--text); }
     Production Monitoring System
   </div>
   <div class="topbar-right">
-    <div class="sheet-status loading" id="sheetStatus">
-      <div class="sheet-status-dot"></div>
-      <span id="sheetStatusTxt">Loaded</span>
-    </div>
     <div class="live-dot"><span></span>Live</div>
-   
+    <div class="topbar-date" id="topbarDate"></div>
   </div>
 </div>
 
@@ -456,21 +373,11 @@ select option { background: #fff; color: var(--text); }
       <div class="card-header-icon">📋</div>
       <div class="card-header-text">
         <h2>New Row Entry</h2>
-        <p>Select plant first — machine &amp; problem lists update automatically from Google Sheet</p>
+        <p>Select plant first — machine &amp; problem lists will update automatically</p>
       </div>
     </div>
 
     <div class="card-body">
-
-      <!-- SHEET BANNER -->
-      <div class="sheet-banner loading" id="sheetBanner">
-        <div class="sheet-banner-spin" id="sheetSpinner"></div>
-        <div>
-          <strong id="sheetBannerTitle">Fetching reasons from Sheet2…</strong>
-          <span id="sheetBannerSub" style="margin-left:6px;font-weight:500;opacity:.7"></span>
-        </div>
-        <button class="btn-reload" id="reloadBtn" onclick="loadSheetData()" style="display:none;margin-left:auto">↺ Retry</button>
-      </div>
 
       <!-- PLANT -->
       <div class="row c1">
@@ -480,12 +387,10 @@ select option { background: #fff; color: var(--text); }
             <div class="plant-card" onclick="selectPlant('MCBL')">
               <div class="pc-name">MCBL</div>
               <div class="pc-sub">Wall Plant</div>
-              <div class="pc-count" id="mcblCount">— reasons</div>
             </div>
             <div class="plant-card" onclick="selectPlant('XCL')">
               <div class="pc-name">XCL</div>
               <div class="pc-sub">Floor Plant</div>
-              <div class="pc-count" id="xclCount">— reasons</div>
             </div>
           </div>
           <input type="hidden" id="fPlant" />
@@ -528,28 +433,13 @@ select option { background: #fff; color: var(--text); }
           <p class="hint">Suggestions load after plant is selected</p>
         </div>
         <div class="field">
-          <label>
-            Breakdown Reason <span class="req">*</span>
-            <span class="src-tag" id="reasonSrcTag">Sheet2</span>
-          </label>
+          <label>Breakdown Reason <span class="req">*</span></label>
           <div class="ac-wrap">
             <input type="text" id="fReasonInput" placeholder="Type problem / fault…" autocomplete="off" />
-            <button class="ac-clear" onclick="acReasonClear()" title="Clear">✕</button>
+            <button class="ac-clear" onclick="acClear('fReasonInput','fReason')" title="Clear">✕</button>
             <div class="ac-drop" id="fReasonDrop"></div>
           </div>
           <input type="hidden" id="fReason" />
-        </div>
-      </div>
-
-      <!-- AUTO-FILLED FIELDS from Sheet2 -->
-      <div class="row c2">
-        <div class="field">
-          <label>Type of Breakdown <span style="font-size:9px;color:var(--success);font-weight:700;margin-left:4px">AUTO</span></label>
-          <input type="text" id="fBreakdownType" placeholder="Automatic" readonly class="auto-field" style="cursor:default" />
-        </div>
-        <div class="field">
-          <label>Type of Maintenance <span style="font-size:9px;color:var(--success);font-weight:700;margin-left:4px">AUTO</span></label>
-          <input type="text" id="fMaintenanceType" placeholder="Automatic" readonly class="auto-field" style="cursor:default" />
         </div>
       </div>
 
@@ -575,10 +465,10 @@ select option { background: #fff; color: var(--text); }
         <div class="field"></div>
       </div>
 
-      <!-- BUTTONS -->
+      <!-- BUTTONS — all equal size -->
       <div class="btn-row">
         <button class="btn-reset" onclick="clearForm()">↺ Clear Form</button>
-        <button class="btn-add"   onclick="addEntry()">＋ Add to List</button>
+        <button class="btn-add"  onclick="addEntry()">＋ Add to List</button>
         <button class="btn-submit" id="submitBtn" onclick="submitAll()">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           Submit to Sheet
@@ -607,7 +497,6 @@ select option { background: #fff; color: var(--text); }
           <div class="th">Section</div>
           <div class="th">Machine</div>
           <div class="th">Breakdown Reason</div>
-          <div class="th">Type</div>
           <div class="th">DT (min)</div>
           <div class="th"></div>
         </div>
@@ -625,51 +514,34 @@ select option { background: #fff; color: var(--text); }
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════
-   DATA — machines stay hardcoded; problems come from Sheet2
-   ═══════════════════════════════════════════════ */
-const SHEET_ID  = '1zhCzQ_zvrORcU5v2rXzIdc_0bJGiO7d_H7PDQJLTLH8';
-const SHEET_TAB = 'Sheet2';   // exact sheet tab name
-
-/* Machines are still hardcoded (not in Sheet2) */
-const MACHINE_DATA = {
-  MCBL: ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-05','Ball Mill-06','Ball Mill-07','Ball Mill-08','Ball Mill-09','Ball Mill-10','Ball Mill-11','DLT BK','DLT GK','Line-1','Line-2','Line-3','Line-4','Line-5','Line-6','Line-8 &9','PH-1','PH-1,2&3','PH-2','PH-3','PH-4','PH-5','PH-5&6','PH-6','Sacmi-1 BK','Sacmi-1 GK','Sacmi-2 BK','Sacmi-2 GK','SD-1','SD-2'],
-  XCL:  ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-10','Ball Mill-11','Ball Mill-12','Ball Mill-13','Continuous Ball Mill','Kiln-2','Kiln-3','Kiln-4','Line-1&2','Line-3','Line-4','PH-1','PH-2','PH-3','PH-4','PH-5','PH-6','SD-2','SD-3','Feeder-01','Feeder-02']
+/* ── DATA ── */
+const PLANT_DATA = {
+  MCBL: {
+    sections: ['Body_Preparation','Press','Kiln','Glaze_Line_and_Digital_Printing_Machine'],
+    machines: ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-05','Ball Mill-06','Ball Mill-07','Ball Mill-08','Ball Mill-09','Ball Mill-10','Ball Mill-11','DLT BK','DLT GK','Line-1','Line-2','Line-3','Line-4','Line-5','Line-6','Line-8 &9','PH-1','PH-1,2&3','PH-2','PH-3','PH-4','PH-5','PH-5&6','PH-6','Sacmi-1 BK','Sacmi-1 GK','Sacmi-2 BK','Sacmi-2 GK','SD-1','SD-2'],
+    problems: ['AEP encoder problem','Air cylinder damaged','Air nipple damaged','Air pressure low','Ball mill wash','Bearing damaged','Belt damaged','Bend tiles','Berrier non-functional','Blower fan non-functional','Body Section civil work','Body section electrical problem','Body section mechanical problem','Bolt damaged','Card interchange','Chain damaged','Charger damaged','Charger pin-pulley damaged','Clutch coil change','CMC line chanel damaged','CMC line E/P','CMC line M/P','Color issue alarm','Compana hopper jam','Compensator non-functional','Computer hanging','Coupling damaged','Cutter non-functional','DC supply fuse','Digital color change','Digital printer auto clean','Digital printer color liner problem','Digital printer E/P','Digital printer head change','Dryer elevator non-functional','Dryer elevator roller level mismatch','Dryer layer non-functional','Dryer output glaze line problem','Encoder problem','Engobe tray wash','Feeding stop','Fuel change','Gas cylinder change','Gas fault','Gear damaged','Gearbox damaged','Glaze line problem','Glaze line sample test','Grid damaged','Head cleaning','Incorrect die set alarm','Inverter non-functional','Kiln problem','Kiln swing','Kiln table E/P','Kiln table jam','Kiln table M/P','Lamination problem','Lift channal damaged','Liner replacement','Model change','Motor non-functional','Mould change','Mould jam','Oil change','Oil leakage','Payloader problem','PC change','Pinhole Problem','Pinion lose','Pinion problem','Pipe damaged','Plunger encoder alarm','Powder change','Powder shortage','Powder stricking','Power shutdown','Press card E/P','Press E/P','Press hydraulic pipe torn','Press M/P','Press maintanence','Press monitor non-fuctional','Press problem','Press table level adjustment','Press tilter barrier problem','Press tilter non-functional','Press valve non-functional','Production change','Production stop','Profibuss alarm','Pulley non-functional','Pump non-functional','Punch change','Rain','Relay non-functional','Roller damaged','Roller pin damaged','Sensor non-functional','Shaft damaged','Size variation','Slip shortage','Socket damaged','SP-5 alarm','Sprocket damaged','Switch problem','Wash','Water drop wash','XPM mainboard non-functional']
+  },
+  XCL: {
+    sections: ['Body_Preparation','Press','Kiln','Glaze_Line_and_Digital_Printing_Machine'],
+    machines: ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-10','Ball Mill-11','Ball Mill-12','Ball Mill-13','Continuous Ball Mill','Kiln-2','Kiln-3','Kiln-4','Line-1&2','Line-3','Line-4','PH-1','PH-2','PH-3','PH-4','PH-5','PH-6','SD-2','SD-3','Feeder-01','Feeder-02'],
+    problems: ['Bearing broken','Bearing house broken','Belt damaged','Burner jam','Bush Broken','Chain damaged','Chiller and cooling Tower Problem','Coal burner maintenance','Compensator unload','Cylinder non-functional','Digital printer problem','Drive motor chain damaged','Dryer input jam','Dryer output E/P','Dryer output M/P','Dryer output problem','Dryer stop','Electrical problem','Feeding stop','Fume suction PED change','Fume suction PID change','Gearbox damaged','Glaze line','Glaze line problem','Inverter problem','Kiln input problem','Kiln inside jam','Liner replacement','Liner leakage','Motor non-functional','Pannel board E/P','Payloader problem','Planning loss','Power shutdown','Press E/P','Press hopper cylinder non-functional','Press M/P','Press problem','Production change','Production stop','Pulley damaged','Punch change','Rain','Roller non-functional','Sensor non-functional','Slip shortage','Switch problem','Belt and Elevator non-functional','Powder shortage','Safety guard problem','Dryer layer non-functional','Dryer elevator non-functional','Mould change','Wash','Body section maintenance work','Welding','Pump non-functional','Burner E/P','High oil temperature','Hopper problem','Valve damaged','Lamination problem']
+  }
 };
 
-const SECTIONS = ['Body_Preparation','Press','Kiln','Glaze_Line_and_Digital_Printing_Machine'];
-
-/*
-  Sheet2 structure (from image):
-  Col A = Plant
-  Col B = Problem Name
-  Col C = Type of Breakdown
-  Col D = Type of Maintenance 2
-
-  sheetProblems = {
-    MCBL: [ {name, breakdownType, maintenanceType}, … ],
-    XCL:  [ … ]
-  }
-*/
-let sheetProblems = { MCBL: [], XCL: [] };
-let sheetLoaded   = false;
-
 let currentPlant = '';
-let entries      = [];
+let entries = [];
 
-/* ═══════════════════════════════════════════════
-   INIT
-   ═══════════════════════════════════════════════ */
+/* ── INIT ── */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('fDate').valueAsDate = new Date();
   updateClock(); setInterval(updateClock, 30000);
   setupAC('fMachineInput','fMachineDrop','fMachine',[]);
-  setupReasonAC([]);
-  ['fPlant','fDate','fSection','fMachine','fReason'].forEach(id =>
-    document.getElementById(id).addEventListener('change', updateProgress));
+  setupAC('fReasonInput','fReasonDrop','fReason',[]);
+  ['fPlant','fDate','fSection','fMachine','fReason'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateProgress);
+  });
   document.getElementById('fDowntime').addEventListener('input', updateProgress);
   updateProgress();
-  loadSheetData();   // ← fetch from Google Sheet
 });
 
 function updateClock() {
@@ -679,104 +551,7 @@ function updateClock() {
     n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 }
 
-/* ═══════════════════════════════════════════════
-   FETCH SHEET2 DATA
-   ═══════════════════════════════════════════════ */
-async function loadSheetData() {
-  setBannerState('loading', 'Fetching reasons from Sheet2…', '');
-  setTopStatus('loading', 'Loading Sheet…');
-
-  /* Google Sheets gviz/tq — works for any publicly viewable sheet */
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_TAB)}`;
-
-  try {
-    const res  = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const text = await res.text();
-
-    /* Strip JSONP wrapper: google.visualization.Query.setResponse({…}); */
-    const jsonStr = text.replace(/^[^\(]+\(/, '').replace(/\);\s*$/, '');
-    const data    = JSON.parse(jsonStr);
-
-    if (!data?.table?.rows) throw new Error('Unexpected response format');
-
-    /* Reset */
-    sheetProblems = { MCBL: [], XCL: [] };
-
-    const rows = data.table.rows;
-    rows.forEach(row => {
-      const plant   = row.c[0]?.v?.toString().trim();
-      const problem = row.c[1]?.v?.toString().trim();
-      const bkType  = row.c[2]?.v?.toString().trim() || '';
-      const mType   = row.c[3]?.v?.toString().trim() || '';
-      if (plant && problem && sheetProblems[plant]) {
-        sheetProblems[plant].push({ name: problem, breakdownType: bkType, maintenanceType: mType });
-      }
-    });
-
-    const mcblN = sheetProblems.MCBL.length;
-    const xclN  = sheetProblems.XCL.length;
-    const total = mcblN + xclN;
-
-    sheetLoaded = true;
-    setBannerState('ok', `✅ loaded`);
-
-    document.getElementById('mcblCount').textContent = `${mcblN} reasons`;
-    document.getElementById('xclCount').textContent  = `${xclN} reasons`;
-
-    /* If plant already selected, refresh autocomplete */
-    if (currentPlant) refreshReasonAC();
-
-  } catch(err) {
-    console.error('Sheet2 fetch error:', err);
-    setBannerState('error',
-      '⚠ Could not load',
-      err.message
-    );
-    setTopStatus('err', '');
-    /* Fallback to hardcoded problems */
-    loadFallback();
-  }
-}
-
-function loadFallback() {
-  /* Fallback lists if Sheet2 unreachable */
-  const FALLBACK = {
-    MCBL: ['AEP encoder problem','Air cylinder damaged','Air nipple damaged','Air pressure low','Ball mill wash','Bearing damaged','Belt damaged','Bend tiles','Berrier non-functional','Blower fan non-functional','Body Section civil work','Body section electrical problem','Body section mechanical problem','Bolt damaged','Card interchange','Chain damaged','Charger damaged','Charger pin-pulley damaged','Clutch coil change','CMC line chanel damaged','CMC line E/P','CMC line M/P','Color issue alarm','Compana hopper jam','Compensator non-functional','Computer hanging','Coupling damaged','Cutter non-functional','DC supply fuse','Digital color change','Digital printer auto clean','Digital printer color liner problem','Digital printer E/P','Digital printer head change','Dryer elevator non-functional','Dryer elevator roller level mismatch','Dryer layer non-functional','Dryer output glaze line problem','Encoder problem','Engobe tray wash','Feeding stop','Fuel change','Gas cylinder change','Gas fault','Gear damaged','Gearbox damaged','Glaze line problem','Glaze line sample test','Grid damaged','Head cleaning','Incorrect die set alarm','Inverter non-functional','Kiln problem','Kiln swing','Kiln table E/P','Kiln table jam','Kiln table M/P','Lamination problem','Lift channal damaged','Liner replacement','Model change','Motor non-functional','Mould change','Mould jam','Oil change','Oil leakage','Payloader problem','PC change','Pinhole Problem','Pinion lose','Pinion problem','Pipe damaged','Plunger encoder alarm','Powder change','Powder shortage','Powder stricking','Power shutdown','Press card E/P','Press E/P','Press hydraulic pipe torn','Press M/P','Press maintanence','Press monitor non-fuctional','Press problem','Press table level adjustment','Press tilter barrier problem','Press tilter non-functional','Press valve non-functional','Production change','Production stop','Profibuss alarm','Pulley non-functional','Pump non-functional','Punch change','Rain','Relay non-functional','Roller damaged','Roller pin damaged','Sensor non-functional','Shaft damaged','Size variation','Slip shortage','Socket damaged','SP-5 alarm','Sprocket damaged','Switch problem','Wash','Water drop wash','XPM mainboard non-functional'],
-    XCL:  ['Bearing broken','Bearing house broken','Belt damaged','Burner jam','Bush Broken','Chain damaged','Chiller and cooling Tower Problem','Coal burner maintenance','Compensator unload','Cylinder non-functional','Digital printer problem','Drive motor chain damaged','Dryer input jam','Dryer output E/P','Dryer output M/P','Dryer output problem','Dryer stop','Electrical problem','Feeding stop','Fume suction PED change','Fume suction PID change','Gearbox damaged','Glaze line','Glaze line problem','Inverter problem','Kiln input problem','Kiln inside jam','Liner replacement','Liner leakage','Motor non-functional','Pannel board E/P','Payloader problem','Planning loss','Power shutdown','Press E/P','Press hopper cylinder non-functional','Press M/P','Press problem','Production change','Production stop','Pulley damaged','Punch change','Rain','Roller non-functional','Sensor non-functional','Slip shortage','Switch problem','Belt and Elevator non-functional','Powder shortage','Safety guard problem','Dryer layer non-functional','Dryer elevator non-functional','Mould change','Wash','Body section maintenance work','Welding','Pump non-functional','Burner E/P','High oil temperature','Hopper problem','Valve damaged','Lamination problem']
-  };
-  Object.entries(FALLBACK).forEach(([plant, list]) => {
-    sheetProblems[plant] = list.map(n => ({ name: n, breakdownType: '', maintenanceType: '' }));
-  });
-  sheetLoaded = true;
-  document.getElementById('mcblCount').textContent = `${sheetProblems.MCBL.length} reasons`;
-  document.getElementById('xclCount').textContent  = `${sheetProblems.XCL.length} reasons`;
-  if (currentPlant) refreshReasonAC();
-}
-
-/* ── Banner state ── */
-function setBannerState(state, title, sub) {
-  const b = document.getElementById('sheetBanner');
-  const spinner = document.getElementById('sheetSpinner');
-  const reloadBtn = document.getElementById('reloadBtn');
-  b.className = 'sheet-banner ' + state;
-  document.getElementById('sheetBannerTitle').textContent = title;
-  document.getElementById('sheetBannerSub').textContent   = sub;
-  spinner.style.display  = state === 'loading' ? 'block' : 'none';
-  reloadBtn.style.display = state === 'error' ? 'flex' : 'none';
-}
-
-/* ── Top bar status ── */
-function setTopStatus(state, txt) {
-  const el = document.getElementById('sheetStatus');
-  el.className = 'sheet-status ' + state;
-  document.getElementById('sheetStatusTxt').textContent = txt;
-}
-
-/* ═══════════════════════════════════════════════
-   PLANT SELECTION
-   ═══════════════════════════════════════════════ */
+/* ── PLANT ── */
 function selectPlant(p) {
   currentPlant = p;
   document.querySelectorAll('.plant-card').forEach(c =>
@@ -786,26 +561,19 @@ function selectPlant(p) {
 
   const sec = document.getElementById('fSection');
   sec.innerHTML = '<option value="">— Select Section —</option>';
-  SECTIONS.forEach(s => {
+  PLANT_DATA[p].sections.forEach(s => {
     const o = document.createElement('option');
     o.value = s; o.textContent = s.replace(/_/g,' '); sec.appendChild(o);
   });
 
   acClear('fMachineInput','fMachine');
-  acReasonClear();
-  setupAC('fMachineInput','fMachineDrop','fMachine', MACHINE_DATA[p]);
-  refreshReasonAC();
+  acClear('fReasonInput','fReason');
+  setupAC('fMachineInput','fMachineDrop','fMachine', PLANT_DATA[p].machines);
+  setupAC('fReasonInput','fReasonDrop','fReason', PLANT_DATA[p].problems);
   updateProgress();
 }
 
-function refreshReasonAC() {
-  const list = sheetProblems[currentPlant] || [];
-  setupReasonAC(list);
-}
-
-/* ═══════════════════════════════════════════════
-   AUTOCOMPLETE — machines (simple)
-   ═══════════════════════════════════════════════ */
+/* ── AUTOCOMPLETE ── */
 function setupAC(inputId, dropId, hiddenId, list) {
   const old = document.getElementById(inputId);
   const clone = old.cloneNode(true);
@@ -824,6 +592,7 @@ function setupAC(inputId, dropId, hiddenId, list) {
     render(hits, q);
     updateProgress();
   });
+
   inp.addEventListener('keydown', e => {
     const rows = drop.querySelectorAll('.ac-item');
     if (e.key==='ArrowDown') { idx=Math.min(idx+1,rows.length-1); hl(rows); e.preventDefault(); }
@@ -831,18 +600,17 @@ function setupAC(inputId, dropId, hiddenId, list) {
     else if (e.key==='Enter' && idx>=0) { rows[idx]?.click(); e.preventDefault(); }
     else if (e.key==='Escape') close();
   });
+
   inp.addEventListener('focus', () => { if (inp.value.trim()) inp.dispatchEvent(new Event('input')); });
-  document.addEventListener('click', e => {
-    const wrap = inp.closest('.ac-wrap');
-    if (wrap && !wrap.contains(e.target)) close();
-  });
+  document.addEventListener('click', e => { if (!inp.closest('.ac-wrap').contains(e.target)) close(); });
 
   function render(hits, q) {
     drop.innerHTML = '';
     if (!hits.length) { drop.innerHTML='<div class="ac-empty">No matches found</div>'; }
     else {
       hits.slice(0,40).forEach(item => {
-        const d = document.createElement('div'); d.className='ac-item';
+        const d = document.createElement('div');
+        d.className = 'ac-item';
         const i = item.toLowerCase().indexOf(q);
         d.innerHTML = i<0 ? item : item.slice(0,i)+`<span class="hl">${item.slice(i,i+q.length)}</span>`+item.slice(i+q.length);
         d.addEventListener('mousedown', () => { inp.value=item; hid.value=item; close(); updateProgress(); });
@@ -851,82 +619,9 @@ function setupAC(inputId, dropId, hiddenId, list) {
     }
     drop.classList.add('open');
   }
-  function hl(rows) { rows.forEach((r,i)=>r.classList.toggle('hi',i===idx)); rows[idx]?.scrollIntoView({block:'nearest'}); }
-  function close()  { drop.classList.remove('open'); idx=-1; }
-}
 
-/* ═══════════════════════════════════════════════
-   AUTOCOMPLETE — reasons (rich, with Sheet2 meta)
-   ═══════════════════════════════════════════════ */
-function setupReasonAC(list) {
-  /* list = [{name, breakdownType, maintenanceType}] */
-  const old = document.getElementById('fReasonInput');
-  const clone = old.cloneNode(true);
-  old.parentNode.replaceChild(clone, old);
-
-  const inp  = document.getElementById('fReasonInput');
-  const drop = document.getElementById('fReasonDrop');
-  const hid  = document.getElementById('fReason');
-  let idx = -1;
-
-  inp.addEventListener('input', () => {
-    const q = inp.value.trim().toLowerCase();
-    idx = -1; hid.value = '';
-    clearAutoFields();
-    if (!q) { close(); updateProgress(); return; }
-    const hits = list.filter(i => i.name.toLowerCase().includes(q));
-    render(hits, q);
-    updateProgress();
-  });
-  inp.addEventListener('keydown', e => {
-    const rows = drop.querySelectorAll('.ac-item');
-    if (e.key==='ArrowDown') { idx=Math.min(idx+1,rows.length-1); hl(rows); e.preventDefault(); }
-    else if (e.key==='ArrowUp')  { idx=Math.max(idx-1,0); hl(rows); e.preventDefault(); }
-    else if (e.key==='Enter' && idx>=0) { rows[idx]?.click(); e.preventDefault(); }
-    else if (e.key==='Escape') close();
-  });
-  inp.addEventListener('focus', () => { if (inp.value.trim()) inp.dispatchEvent(new Event('input')); });
-  document.addEventListener('click', e => {
-    const wrap = inp.closest?.('.ac-wrap');
-    if (wrap && !wrap.contains(e.target)) close();
-  });
-
-  function render(hits, q) {
-    drop.innerHTML = '';
-    if (!hits.length) { drop.innerHTML='<div class="ac-empty">No matches found</div>'; }
-    else {
-      hits.slice(0,40).forEach(item => {
-        const d = document.createElement('div'); d.className = 'ac-item';
-        const i = item.name.toLowerCase().indexOf(q);
-        const hl = i<0 ? item.name : item.name.slice(0,i)+`<span class="hl">${item.name.slice(i,i+q.length)}</span>`+item.name.slice(i+q.length);
-        const bkTag = item.breakdownType  ? `<span class="ac-tag ${item.breakdownType}">${item.breakdownType}</span>`  : '';
-        const mTag  = item.maintenanceType? `<span class="ac-tag ${item.maintenanceType}">${item.maintenanceType}</span>` : '';
-        d.innerHTML = `
-          <div class="ac-item-main">${hl}</div>
-          ${(bkTag||mTag) ? `<div class="ac-item-sub">${bkTag}${mTag}</div>` : ''}
-        `;
-        d.addEventListener('mousedown', () => {
-          inp.value  = item.name;
-          hid.value  = item.name;
-          setAutoFields(item.breakdownType, item.maintenanceType);
-          close(); updateProgress();
-        });
-        drop.appendChild(d);
-      });
-    }
-    drop.classList.add('open');
-  }
-  function hl(rows) { rows.forEach((r,i)=>r.classList.toggle('hi',i===idx)); rows[idx]?.scrollIntoView({block:'nearest'}); }
-  function close()  { drop.classList.remove('open'); idx=-1; }
-}
-
-function setAutoFields(bkType, mType) {
-  document.getElementById('fBreakdownType').value   = bkType  || '';
-  document.getElementById('fMaintenanceType').value = mType   || '';
-}
-function clearAutoFields() {
-  document.getElementById('fBreakdownType').value   = '';
-  document.getElementById('fMaintenanceType').value = '';
+  function hl(rows) { rows.forEach((r,i) => r.classList.toggle('hi',i===idx)); rows[idx]?.scrollIntoView({block:'nearest'}); }
+  function close() { drop.classList.remove('open'); idx=-1; }
 }
 
 function acClear(inputId, hiddenId) {
@@ -935,19 +630,10 @@ function acClear(inputId, hiddenId) {
   updateProgress();
 }
 
-function acReasonClear() {
-  acClear('fReasonInput','fReason');
-  clearAutoFields();
-}
-
-/* ═══════════════════════════════════════════════
-   DOWNTIME CHIPS
-   ═══════════════════════════════════════════════ */
+/* ── DOWNTIME CHIPS ── */
 function setDT(v) { document.getElementById('fDowntime').value = v; updateProgress(); }
 
-/* ═══════════════════════════════════════════════
-   PROGRESS
-   ═══════════════════════════════════════════════ */
+/* ── PROGRESS ── */
 function updateProgress() {
   const vals = [
     document.getElementById('fPlant').value,
@@ -957,28 +643,22 @@ function updateProgress() {
     document.getElementById('fReason').value,
     document.getElementById('fDowntime').value
   ];
-  const n   = vals.filter(Boolean).length;
+  const n = vals.filter(Boolean).length;
   const pct = Math.round(n/vals.length*100);
   document.getElementById('pFill').style.width = pct+'%';
-  document.getElementById('pPct').textContent  = pct+'%';
-  document.getElementById('pLabel').textContent = pct===100
-    ? '✓ Ready — click Add to List'
-    : `${n} of ${vals.length} fields filled`;
+  document.getElementById('pPct').textContent = pct+'%';
+  document.getElementById('pLabel').textContent = pct===100 ? '✓ Ready — click Add to List' : `${n} of ${vals.length} fields filled`;
 }
 
-/* ═══════════════════════════════════════════════
-   ADD ENTRY
-   ═══════════════════════════════════════════════ */
+/* ── ADD ENTRY ── */
 function addEntry() {
   const e = {
-    plant:           document.getElementById('fPlant').value,
-    date:            document.getElementById('fDate').value,
-    section:         document.getElementById('fSection').value,
-    machine:         document.getElementById('fMachine').value || document.getElementById('fMachineInput').value,
-    reason:          document.getElementById('fReason').value  || document.getElementById('fReasonInput').value,
-    breakdownType:   document.getElementById('fBreakdownType').value,
-    maintenanceType: document.getElementById('fMaintenanceType').value,
-    downtime:        document.getElementById('fDowntime').value
+    plant:    document.getElementById('fPlant').value,
+    date:     document.getElementById('fDate').value,
+    section:  document.getElementById('fSection').value,
+    machine:  document.getElementById('fMachine').value || document.getElementById('fMachineInput').value,
+    reason:   document.getElementById('fReason').value  || document.getElementById('fReasonInput').value,
+    downtime: document.getElementById('fDowntime').value
   };
   const miss = ['plant','date','section','machine','reason','downtime'].filter(k=>!e[k]);
   if (miss.length) { showToast('error','⚠ Fill required: '+miss.join(', ')); return; }
@@ -987,24 +667,18 @@ function addEntry() {
   renderTable();
   showToast('info','➕ Added — queue: '+entries.length);
   acClear('fMachineInput','fMachine');
-  acReasonClear();
+  acClear('fReasonInput','fReason');
   document.getElementById('fDowntime').value = '';
   updateProgress();
 }
 
-/* ═══════════════════════════════════════════════
-   RENDER TABLE
-   ═══════════════════════════════════════════════ */
+/* ── RENDER TABLE ── */
 function renderTable() {
   const body = document.getElementById('tBody');
   document.getElementById('entryCount').textContent = entries.length;
-  if (!entries.length) {
-    body.innerHTML='<div class="empty-row">No entries yet — add rows above</div>';
-    return;
-  }
+  if (!entries.length) { body.innerHTML='<div class="empty-row">No entries yet — add rows above</div>'; return; }
   body.innerHTML = '';
   entries.forEach(e => {
-    const bkClass = e.breakdownType || '';
     const r = document.createElement('div');
     r.className = 'entry-row';
     r.innerHTML = `
@@ -1013,7 +687,6 @@ function renderTable() {
       <div class="td" style="font-size:11px">${e.section.replace(/_/g,' ')}</div>
       <div class="td">${e.machine}</div>
       <div class="td">${e.reason}</div>
-      <div class="td">${bkClass ? `<span class="ac-tag ${bkClass}" style="font-size:9px">${bkClass}</span>` : '—'}</div>
       <div class="td"><span class="dt-val">${e.downtime}</span></div>
       <div class="td"><button class="del-btn" onclick="delEntry(${e.id})">✕</button></div>
     `;
@@ -1033,9 +706,7 @@ function fmtDate(d) {
   return `${day}-${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]}-${y}`;
 }
 
-/* ═══════════════════════════════════════════════
-   SUBMIT
-   ═══════════════════════════════════════════════ */
+/* ── SUBMIT ── */
 async function submitAll() {
   if (!entries.length) { showToast('error','⚠ Queue is empty — add entries first'); return; }
   const btn = document.getElementById('submitBtn');
@@ -1048,7 +719,7 @@ async function submitAll() {
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      body: JSON.stringify({ rows: entries })
+      body: JSON.stringify({rows: entries})
     });
     showToast('success', `✅ ${entries.length} row(s) saved to sheet!`);
     entries = [];
@@ -1056,41 +727,33 @@ async function submitAll() {
   } catch(err) { showToast('error','❌ Network error: '+err.message); }
 
   btn.classList.remove('loading');
-  btn.innerHTML = `<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit to Sheet`;
+  btn.innerHTML=`<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit to Sheet`;
 }
 
-/* ═══════════════════════════════════════════════
-   FORM CLEAR
-   ═══════════════════════════════════════════════ */
 function clearForm() {
-  currentPlant = '';
+  currentPlant='';
   document.querySelectorAll('.plant-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('fPlant').value = '';
-  document.getElementById('fDate').valueAsDate = new Date();
-  document.getElementById('fSection').innerHTML = '<option value="">— Select plant first —</option>';
-  acClear('fMachineInput','fMachine');
-  acReasonClear();
-  document.getElementById('fDowntime').value = '';
+  document.getElementById('fPlant').value='';
+  document.getElementById('fDate').valueAsDate=new Date();
+  document.getElementById('fSection').innerHTML='<option value="">— Select plant first —</option>';
+  acClear('fMachineInput','fMachine'); acClear('fReasonInput','fReason');
+  document.getElementById('fDowntime').value='';
   updateProgress();
 }
 
 function clearAll() {
   if (!entries.length) return;
-  if (confirm(`Remove all ${entries.length} queued entries?`)) {
-    entries = []; renderTable(); showToast('info','🗑 Queue cleared');
-  }
+  if (confirm(`Remove all ${entries.length} queued entries?`)) { entries=[]; renderTable(); showToast('info','🗑 Queue cleared'); }
 }
 
-/* ═══════════════════════════════════════════════
-   TOAST
-   ═══════════════════════════════════════════════ */
+/* ── TOAST ── */
 function showToast(type, msg) {
-  const t = document.getElementById('toast');
-  t.className = 'toast '+type;
-  document.getElementById('toastMsg').textContent = msg;
+  const t=document.getElementById('toast');
+  t.className='toast '+type;
+  document.getElementById('toastMsg').textContent=msg;
   t.classList.add('show');
   clearTimeout(window._tt);
-  window._tt = setTimeout(()=>t.classList.remove('show'), 3500);
+  window._tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 </script>
 </body>
