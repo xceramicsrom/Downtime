@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Production Downtime Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:      #e7f0fd;
+  --bg2:     #dce8fc;
+  --surface: #ffffff;
+  --surface2:#f0f6ff;
+  --panel:   #e4eefb;
+  --primary: #1877f2;
+  --primary2:#1563cc;
+  --sky:     #4a90e2;
+  --accent:  #0a66c2;
+  --text:    #1c1e21;
+  --text2:   #444950;
+  --text3:   #65676b;
+  --border:  #c8d8f0;
+  --border2: #b0c8e8;
+  --success: #23a55a;
+  --danger:  #e53935;
+  --warn:    #f5a623;
+  --font:    'Plus Jakarta Sans', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+  --radius:  14px;
+  --shadow:  0 2px 12px rgba(24,119,242,.10);
+  --shadow2: 0 6px 28px rgba(24,119,242,.16);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 60px;
+}
+
+/* TOP BAR */
+.topbar {
+  width: 100%;
+  background: var(--primary);
+  border-bottom: 1px solid var(--primary2);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(24,119,242,.3);
+  animation: fadeDown .4s ease both;
+}
+.topbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .01em;
+}
+.topbar-brand .logo {
+  width: 34px; height: 34px; background: rgba(255,255,255,.2);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.live-dot {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: #b3d4ff;
+}
+.live-dot span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #6ef08a; animation: pulse 2s infinite;
+}
+.topbar-date { font-size: 12px; color: rgba(255,255,255,.7); font-family: var(--mono); }
+
+/* WRAPPER */
+.wrapper {
+  width: 100%; max-width: 900px;
+  padding: 28px 16px 0;
+}
+
+/* HEADER */
+.header { text-align: center; margin-bottom: 22px; animation: fadeDown .5s ease .1s both; }
+h1 { font-size: clamp(20px,4vw,30px); font-weight: 800; color: var(--text); letter-spacing: -.02em; line-height: 1.2; }
+h1 em { font-style: normal; color: var(--primary); }
+
+/* PROGRESS */
+.progress-strip { margin-bottom: 18px; animation: fadeDown .5s ease .15s both; }
+.progress-track { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill  { height: 100%; background: linear-gradient(90deg, var(--primary), #42a5f5); border-radius: 99px; width: 0%; transition: width .4s ease; }
+.progress-meta  { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-top: 6px; font-weight: 600; }
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow2);
+  animation: fadeUp .6s ease .1s both;
+}
+.card-header {
+  background: linear-gradient(135deg, #e8f1fd 0%, #f5f9ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.card-header-icon {
+  width: 42px; height: 42px;
+  background: var(--primary); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.card-header-text h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.card-header-text p  { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.card-body { padding: 28px; }
+
+/* GRID */
+.row { display: grid; gap: 18px; margin-bottom: 20px; }
+.row.c2 { grid-template-columns: 1fr 1fr; }
+.row.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.row.c1 { grid-template-columns: 1fr; }
+@media(max-width:600px) {
+  .row.c2, .row.c3 { grid-template-columns: 1fr; }
+  .card-body { padding: 18px 14px; }
+  .card-header { padding: 14px 16px; }
+  .topbar { padding: 0 14px; }
+}
+
+/* FIELDS */
+.field { display: flex; flex-direction: column; gap: 6px; }
+label  { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text2); display: flex; align-items: center; gap: 5px; }
+label .req { color: var(--danger); font-size: 14px; line-height: 1; }
+
+input[type=text], input[type=date], input[type=number], select {
+  font-family: var(--font); font-size: 14px; font-weight: 500;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 11px 14px;
+  width: 100%; outline: none; transition: all .2s ease;
+  -webkit-appearance: none; appearance: none;
+}
+input::placeholder { color: #aab8cc; }
+input:focus, select:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(24,119,242,.12);
+}
+input:hover:not(:focus), select:hover:not(:focus) { border-color: var(--sky); }
+input[type=number] { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--primary); }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231877f2' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px;
+  background-color: var(--surface2);
+}
+select option { background: #fff; color: var(--text); }
+
+/* PLANT CARDS */
+.plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.plant-card {
+  border: 2px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface2);
+  padding: 18px 12px; text-align: center;
+  cursor: pointer; transition: all .2s ease; position: relative; overflow: hidden;
+}
+.plant-card:hover { border-color: var(--primary); background: #eef4fd; transform: translateY(-1px); box-shadow: var(--shadow); }
+.plant-card.selected {
+  border-color: var(--primary);
+  background: #daeaff;
+  box-shadow: 0 0 0 3px rgba(24,119,242,.15), var(--shadow);
+}
+.plant-card.selected::after { content:'✓'; position:absolute; top:8px; right:10px; font-size:12px; font-weight:800; color:var(--primary); }
+.pc-name { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: .02em; }
+.pc-sub  { font-size: 10px; font-weight: 600; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: .06em; }
+.plant-card.selected .pc-name { color: var(--primary); }
+
+/* AUTOCOMPLETE */
+.ac-wrap { position: relative; }
+.ac-wrap input { padding-right: 36px; }
+.ac-clear {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: #aab8cc; cursor: pointer;
+  font-size: 14px; line-height: 1; padding: 4px; transition: color .15s; display: none;
+}
+.ac-clear:hover { color: var(--danger); }
+.ac-wrap input:not(:placeholder-shown) + .ac-clear { display: flex; }
+.ac-drop {
+  position: absolute; top: calc(100% + 5px); left: 0; right: 0;
+  background: #fff; border: 1.5px solid var(--border);
+  border-radius: 9px; max-height: 220px; overflow-y: auto;
+  z-index: 200; display: none;
+  box-shadow: 0 12px 36px rgba(24,119,242,.18);
+}
+.ac-drop.open { display: block; animation: slideDown .15s ease; }
+.ac-drop::-webkit-scrollbar { width: 4px; }
+.ac-drop::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.ac-item {
+  padding: 10px 14px; font-size: 13px; font-weight: 500;
+  color: var(--text2); cursor: pointer;
+  transition: background .1s, color .1s;
+  border-bottom: 1px solid var(--bg2);
+}
+.ac-item:last-child { border-bottom: none; }
+.ac-item:hover, .ac-item.hi { background: #eef4fd; color: var(--primary); }
+.ac-item .hl { color: var(--primary); font-weight: 700; }
+.ac-empty { padding: 16px; text-align: center; font-size: 12px; color: var(--text3); }
+.hint { font-size: 11px; color: #aab8cc; margin-top: -1px; }
+
+/* DOWNTIME */
+.dt-wrap { position: relative; }
+.dt-wrap input { padding-right: 50px; }
+.dt-unit { position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); }
+.dt-chips { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
+.dt-chip {
+  border: 1.5px solid var(--border); border-radius: 7px;
+  background: var(--surface2); color: var(--text2);
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  padding: 5px 11px; cursor: pointer; transition: all .15s;
+}
+.dt-chip:hover { border-color: var(--primary); color: var(--primary); background: #eef4fd; }
+
+/* SECTION DIVIDER */
+.sec-div { display:flex; align-items:center; gap:10px; margin:22px 0 18px; }
+.sec-div-line { flex:1; height:1px; background:var(--border); }
+.sec-div-label { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text3); display:flex; align-items:center; gap:5px; }
+
+/* ENTRY TABLE */
+.table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 4px; }
+.table-head {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 70px 85px 155px 155px 1fr 80px 36px;
+}
+.th { padding: 9px 11px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); border-right: 1px solid var(--border); white-space: nowrap; }
+.th:last-child { border-right: none; }
+.table-body { max-height: 230px; overflow-y: auto; overflow-x: auto; }
+.table-body::-webkit-scrollbar { width: 4px; height: 4px; }
+.table-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.entry-row {
+  display: grid;
+  grid-template-columns: 70px 85px 155px 155px 1fr 80px 36px;
+  border-bottom: 1px solid var(--bg2);
+  animation: fadeIn .2s ease;
+  min-width: 600px;
+}
+.entry-row:last-child { border-bottom: none; }
+.entry-row:nth-child(even) { background: var(--surface2); }
+.entry-row:hover { background: #eef4fd; }
+.td {
+  padding: 9px 11px; font-size: 12px; font-weight: 500;
+  color: var(--text2); border-right: 1px solid var(--bg2);
+  display: flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.td:last-child { border-right: none; justify-content: center; }
+.badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:10px; font-weight:700; letter-spacing:.05em; }
+.badge.MCBL { background:#dbeaff; color:#1877f2; border:1px solid #b3d0f7; }
+.badge.XCL  { background:#fff3cd; color:#b45309; border:1px solid #fcd34d; }
+.dt-val { font-family:var(--mono); font-weight:700; color:var(--primary); font-size:13px; }
+.del-btn { background:none; border:none; cursor:pointer; color:#ccc; font-size:15px; transition:color .15s; }
+.del-btn:hover { color:var(--danger); }
+.empty-row { padding:28px; text-align:center; font-size:13px; color:var(--text3); }
+
+/* BUTTONS — all same size */
+.btn-row { display:flex; gap:10px; margin-top:22px; }
+.btn-reset, .btn-add, .btn-submit {
+  flex: 1;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  min-height: 52px;
+}
+.btn-reset {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text2);
+}
+.btn-reset:hover { border-color: var(--danger); color: var(--danger); background: #fff5f5; }
+
+.btn-add {
+  background: var(--surface2);
+  border: 1.5px dashed var(--primary);
+  color: var(--primary);
+}
+.btn-add:hover { background: #eef4fd; border-style: solid; }
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary2) 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(24,119,242,.35);
+}
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(24,119,242,.45); }
+.btn-submit:active { transform:none; }
+.btn-submit.loading { opacity:.65; pointer-events:none; }
+
+/* ENTRY META */
+.entry-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.entry-ct { font-size:12px; color:var(--text3); font-weight:600; }
+.entry-ct strong { color:var(--primary); }
+.clr-all { font-size:11px; font-weight:600; color:#e53935; background:none; border:none; cursor:pointer; letter-spacing:.04em; transition:opacity .15s; }
+.clr-all:hover { opacity:.7; }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:22px; right:20px;
+  background:#fff; border:1.5px solid;
+  border-radius:10px; padding:13px 18px;
+  color:var(--text); font-size:14px; font-weight:600;
+  display:flex; align-items:center; gap:10px;
+  min-width:240px; z-index:9999;
+  transform:translateX(130%); transition:transform .35s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 12px 40px rgba(24,119,242,.18);
+}
+.toast.show { transform:translateX(0); }
+.toast.success { border-color:var(--success); }
+.toast.error   { border-color:var(--danger); }
+.toast.info    { border-color:var(--primary); }
+
+/* ANIMATIONS */
+@keyframes fadeDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:none} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:none} }
+@keyframes slideDown{ from{opacity:0;transform:translateY(-5px)}  to{opacity:1;transform:none} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:.35} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">⚙️</div>
+    Production Monitoring System
+  </div>
+  <div class="topbar-right">
+    <div class="live-dot"><span></span>Live</div>
+    <div class="topbar-date" id="topbarDate"></div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <div class="header">
+    <h1>Machine Downtime <em>Entry Form</em></h1>
+  </div>
+
+  <div class="progress-strip">
+    <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+    <div class="progress-meta">
+      <span id="pLabel">Fill all required fields</span>
+      <span id="pPct">0%</span>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="card-header">
+      <div class="card-header-icon">📋</div>
+      <div class="card-header-text">
+        <h2>New Row Entry</h2>
+        <p>Select plant first — machine &amp; problem lists will update automatically</p>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- PLANT -->
+      <div class="row c1">
+        <div class="field">
+          <label>Plant <span class="req">*</span></label>
+          <div class="plant-grid">
+            <div class="plant-card" onclick="selectPlant('MCBL')">
+              <div class="pc-name">MCBL</div>
+              <div class="pc-sub">Wall Plant</div>
+            </div>
+            <div class="plant-card" onclick="selectPlant('XCL')">
+              <div class="pc-name">XCL</div>
+              <div class="pc-sub">Floor Plant</div>
+            </div>
+          </div>
+          <input type="hidden" id="fPlant" />
+        </div>
+      </div>
+
+      <!-- DATE + SECTION -->
+      <div class="row c2">
+        <div class="field">
+          <label>Date <span class="req">*</span></label>
+          <input type="date" id="fDate" />
+        </div>
+        <div class="field">
+          <label>Section <span class="req">*</span></label>
+          <select id="fSection">
+            <option value="">— Select plant first —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MACHINE + REASON -->
+      <div class="sec-div">
+        <div class="sec-div-line"></div>
+        <div class="sec-div-label">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          Machine &amp; Fault Details
+        </div>
+        <div class="sec-div-line"></div>
+      </div>
+
+      <div class="row c2">
+        <div class="field">
+          <label>Machine <span class="req">*</span></label>
+          <div class="ac-wrap">
+            <input type="text" id="fMachineInput" placeholder="Type to search machine…" autocomplete="off" />
+            <button class="ac-clear" onclick="acClear('fMachineInput','fMachine')" title="Clear">✕</button>
+            <div class="ac-drop" id="fMachineDrop"></div>
+          </div>
+          <input type="hidden" id="fMachine" />
+          <p class="hint">Suggestions load after plant is selected</p>
+        </div>
+        <div class="field">
+          <label>Breakdown Reason <span class="req">*</span></label>
+          <div class="ac-wrap">
+            <input type="text" id="fReasonInput" placeholder="Type problem / fault…" autocomplete="off" />
+            <button class="ac-clear" onclick="acClear('fReasonInput','fReason')" title="Clear">✕</button>
+            <div class="ac-drop" id="fReasonDrop"></div>
+          </div>
+          <input type="hidden" id="fReason" />
+        </div>
+      </div>
+
+      <!-- DOWNTIME -->
+      <div class="row c2">
+        <div class="field">
+          <label>Downtime (min) <span class="req">*</span></label>
+          <div class="dt-wrap">
+            <input type="number" id="fDowntime" placeholder="0" min="0" max="9999" />
+            <span class="dt-unit">min</span>
+          </div>
+          <div class="dt-chips">
+            <button type="button" class="dt-chip" onclick="setDT(5)">5</button>
+            <button type="button" class="dt-chip" onclick="setDT(10)">10</button>
+            <button type="button" class="dt-chip" onclick="setDT(15)">15</button>
+            <button type="button" class="dt-chip" onclick="setDT(20)">20</button>
+            <button type="button" class="dt-chip" onclick="setDT(30)">30</button>
+            <button type="button" class="dt-chip" onclick="setDT(60)">60</button>
+            <button type="button" class="dt-chip" onclick="setDT(90)">90</button>
+            <button type="button" class="dt-chip" onclick="setDT(120)">120</button>
+          </div>
+        </div>
+        <div class="field"></div>
+      </div>
+
+      <!-- BUTTONS — all equal size -->
+      <div class="btn-row">
+        <button class="btn-reset" onclick="clearForm()">↺ Clear Form</button>
+        <button class="btn-add"  onclick="addEntry()">＋ Add to List</button>
+        <button class="btn-submit" id="submitBtn" onclick="submitAll()">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Submit to Sheet
+        </button>
+      </div>
+
+      <!-- ENTRY QUEUE -->
+      <div class="sec-div" style="margin-top:28px">
+        <div class="sec-div-line"></div>
+        <div class="sec-div-label">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+          Pending Submission Queue
+        </div>
+        <div class="sec-div-line"></div>
+      </div>
+
+      <div class="entry-meta">
+        <span class="entry-ct">Rows queued: <strong id="entryCount">0</strong></span>
+        <button class="clr-all" onclick="clearAll()">✕ Clear All</button>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <div class="th">Plant</div>
+          <div class="th">Date</div>
+          <div class="th">Section</div>
+          <div class="th">Machine</div>
+          <div class="th">Breakdown Reason</div>
+          <div class="th">DT (min)</div>
+          <div class="th"></div>
+        </div>
+        <div class="table-body" id="tBody">
+          <div class="empty-row">No entries yet — fill the form and click "Add to List"</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+/* ── DATA ── */
+const PLANT_DATA = {
+  MCBL: {
+    sections: ['Body_Preparation','Press','Kiln','Glaze_Line_and_Digital_Printing_Machine'],
+    machines: ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-05','Ball Mill-06','Ball Mill-07','Ball Mill-08','Ball Mill-09','Ball Mill-10','Ball Mill-11','DLT BK','DLT GK','Line-1','Line-2','Line-3','Line-4','Line-5','Line-6','Line-8 &9','PH-1','PH-1,2&3','PH-2','PH-3','PH-4','PH-5','PH-5&6','PH-6','Sacmi-1 BK','Sacmi-1 GK','Sacmi-2 BK','Sacmi-2 GK','SD-1','SD-2'],
+    problems: ['AEP encoder problem','Air cylinder damaged','Air nipple damaged','Air pressure low','Ball mill wash','Bearing damaged','Belt damaged','Bend tiles','Berrier non-functional','Blower fan non-functional','Body Section civil work','Body section electrical problem','Body section mechanical problem','Bolt damaged','Card interchange','Chain damaged','Charger damaged','Charger pin-pulley damaged','Clutch coil change','CMC line chanel damaged','CMC line E/P','CMC line M/P','Color issue alarm','Compana hopper jam','Compensator non-functional','Computer hanging','Coupling damaged','Cutter non-functional','DC supply fuse','Digital color change','Digital printer auto clean','Digital printer color liner problem','Digital printer E/P','Digital printer head change','Dryer elevator non-functional','Dryer elevator roller level mismatch','Dryer layer non-functional','Dryer output glaze line problem','Encoder problem','Engobe tray wash','Feeding stop','Fuel change','Gas cylinder change','Gas fault','Gear damaged','Gearbox damaged','Glaze line problem','Glaze line sample test','Grid damaged','Head cleaning','Incorrect die set alarm','Inverter non-functional','Kiln problem','Kiln swing','Kiln table E/P','Kiln table jam','Kiln table M/P','Lamination problem','Lift channal damaged','Liner replacement','Model change','Motor non-functional','Mould change','Mould jam','Oil change','Oil leakage','Payloader problem','PC change','Pinhole Problem','Pinion lose','Pinion problem','Pipe damaged','Plunger encoder alarm','Powder change','Powder shortage','Powder stricking','Power shutdown','Press card E/P','Press E/P','Press hydraulic pipe torn','Press M/P','Press maintanence','Press monitor non-fuctional','Press problem','Press table level adjustment','Press tilter barrier problem','Press tilter non-functional','Press valve non-functional','Production change','Production stop','Profibuss alarm','Pulley non-functional','Pump non-functional','Punch change','Rain','Relay non-functional','Roller damaged','Roller pin damaged','Sensor non-functional','Shaft damaged','Size variation','Slip shortage','Socket damaged','SP-5 alarm','Sprocket damaged','Switch problem','Wash','Water drop wash','XPM mainboard non-functional']
+  },
+  XCL: {
+    sections: ['Body_Preparation','Press','Kiln','Glaze_Line_and_Digital_Printing_Machine'],
+    machines: ['Ball Mill-01','Ball Mill-02','Ball Mill-03','Ball Mill-04','Ball Mill-10','Ball Mill-11','Ball Mill-12','Ball Mill-13','Continuous Ball Mill','Kiln-2','Kiln-3','Kiln-4','Line-1&2','Line-3','Line-4','PH-1','PH-2','PH-3','PH-4','PH-5','PH-6','SD-2','SD-3','Feeder-01','Feeder-02'],
+    problems: ['Bearing broken','Bearing house broken','Belt damaged','Burner jam','Bush Broken','Chain damaged','Chiller and cooling Tower Problem','Coal burner maintenance','Compensator unload','Cylinder non-functional','Digital printer problem','Drive motor chain damaged','Dryer input jam','Dryer output E/P','Dryer output M/P','Dryer output problem','Dryer stop','Electrical problem','Feeding stop','Fume suction PED change','Fume suction PID change','Gearbox damaged','Glaze line','Glaze line problem','Inverter problem','Kiln input problem','Kiln inside jam','Liner replacement','Liner leakage','Motor non-functional','Pannel board E/P','Payloader problem','Planning loss','Power shutdown','Press E/P','Press hopper cylinder non-functional','Press M/P','Press problem','Production change','Production stop','Pulley damaged','Punch change','Rain','Roller non-functional','Sensor non-functional','Slip shortage','Switch problem','Belt and Elevator non-functional','Powder shortage','Safety guard problem','Dryer layer non-functional','Dryer elevator non-functional','Mould change','Wash','Body section maintenance work','Welding','Pump non-functional','Burner E/P','High oil temperature','Hopper problem','Valve damaged','Lamination problem']
+  }
+};
+
+let currentPlant = '';
+let entries = [];
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('fDate').valueAsDate = new Date();
+  updateClock(); setInterval(updateClock, 30000);
+  setupAC('fMachineInput','fMachineDrop','fMachine',[]);
+  setupAC('fReasonInput','fReasonDrop','fReason',[]);
+  ['fPlant','fDate','fSection','fMachine','fReason'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateProgress);
+  });
+  document.getElementById('fDowntime').addEventListener('input', updateProgress);
+  updateProgress();
+});
+
+function updateClock() {
+  const n = new Date();
+  document.getElementById('topbarDate').textContent =
+    n.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + '  ' +
+    n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* ── PLANT ── */
+function selectPlant(p) {
+  currentPlant = p;
+  document.querySelectorAll('.plant-card').forEach(c =>
+    c.classList.toggle('selected', c.querySelector('.pc-name').textContent === p));
+  document.getElementById('fPlant').value = p;
+  document.getElementById('fPlant').dispatchEvent(new Event('change'));
+
+  const sec = document.getElementById('fSection');
+  sec.innerHTML = '<option value="">— Select Section —</option>';
+  PLANT_DATA[p].sections.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s; o.textContent = s.replace(/_/g,' '); sec.appendChild(o);
+  });
+
+  acClear('fMachineInput','fMachine');
+  acClear('fReasonInput','fReason');
+  setupAC('fMachineInput','fMachineDrop','fMachine', PLANT_DATA[p].machines);
+  setupAC('fReasonInput','fReasonDrop','fReason', PLANT_DATA[p].problems);
+  updateProgress();
+}
+
+/* ── AUTOCOMPLETE ── */
+function setupAC(inputId, dropId, hiddenId, list) {
+  const old = document.getElementById(inputId);
+  const clone = old.cloneNode(true);
+  old.parentNode.replaceChild(clone, old);
+
+  const inp  = document.getElementById(inputId);
+  const drop = document.getElementById(dropId);
+  const hid  = document.getElementById(hiddenId);
+  let idx = -1;
+
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    idx = -1; hid.value = '';
+    if (!q) { close(); updateProgress(); return; }
+    const hits = list.filter(i => i.toLowerCase().includes(q));
+    render(hits, q);
+    updateProgress();
+  });
+
+  inp.addEventListener('keydown', e => {
+    const rows = drop.querySelectorAll('.ac-item');
+    if (e.key==='ArrowDown') { idx=Math.min(idx+1,rows.length-1); hl(rows); e.preventDefault(); }
+    else if (e.key==='ArrowUp')  { idx=Math.max(idx-1,0); hl(rows); e.preventDefault(); }
+    else if (e.key==='Enter' && idx>=0) { rows[idx]?.click(); e.preventDefault(); }
+    else if (e.key==='Escape') close();
+  });
+
+  inp.addEventListener('focus', () => { if (inp.value.trim()) inp.dispatchEvent(new Event('input')); });
+  document.addEventListener('click', e => { if (!inp.closest('.ac-wrap').contains(e.target)) close(); });
+
+  function render(hits, q) {
+    drop.innerHTML = '';
+    if (!hits.length) { drop.innerHTML='<div class="ac-empty">No matches found</div>'; }
+    else {
+      hits.slice(0,40).forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'ac-item';
+        const i = item.toLowerCase().indexOf(q);
+        d.innerHTML = i<0 ? item : item.slice(0,i)+`<span class="hl">${item.slice(i,i+q.length)}</span>`+item.slice(i+q.length);
+        d.addEventListener('mousedown', () => { inp.value=item; hid.value=item; close(); updateProgress(); });
+        drop.appendChild(d);
+      });
+    }
+    drop.classList.add('open');
+  }
+
+  function hl(rows) { rows.forEach((r,i) => r.classList.toggle('hi',i===idx)); rows[idx]?.scrollIntoView({block:'nearest'}); }
+  function close() { drop.classList.remove('open'); idx=-1; }
+}
+
+function acClear(inputId, hiddenId) {
+  document.getElementById(inputId).value = '';
+  if (hiddenId) document.getElementById(hiddenId).value = '';
+  updateProgress();
+}
+
+/* ── DOWNTIME CHIPS ── */
+function setDT(v) { document.getElementById('fDowntime').value = v; updateProgress(); }
+
+/* ── PROGRESS ── */
+function updateProgress() {
+  const vals = [
+    document.getElementById('fPlant').value,
+    document.getElementById('fDate').value,
+    document.getElementById('fSection').value,
+    document.getElementById('fMachine').value,
+    document.getElementById('fReason').value,
+    document.getElementById('fDowntime').value
+  ];
+  const n = vals.filter(Boolean).length;
+  const pct = Math.round(n/vals.length*100);
+  document.getElementById('pFill').style.width = pct+'%';
+  document.getElementById('pPct').textContent = pct+'%';
+  document.getElementById('pLabel').textContent = pct===100 ? '✓ Ready — click Add to List' : `${n} of ${vals.length} fields filled`;
+}
+
+/* ── ADD ENTRY ── */
+function addEntry() {
+  const e = {
+    plant:    document.getElementById('fPlant').value,
+    date:     document.getElementById('fDate').value,
+    section:  document.getElementById('fSection').value,
+    machine:  document.getElementById('fMachine').value || document.getElementById('fMachineInput').value,
+    reason:   document.getElementById('fReason').value  || document.getElementById('fReasonInput').value,
+    downtime: document.getElementById('fDowntime').value
+  };
+  const miss = ['plant','date','section','machine','reason','downtime'].filter(k=>!e[k]);
+  if (miss.length) { showToast('error','⚠ Fill required: '+miss.join(', ')); return; }
+  e.id = Date.now();
+  entries.push(e);
+  renderTable();
+  showToast('info','➕ Added — queue: '+entries.length);
+  acClear('fMachineInput','fMachine');
+  acClear('fReasonInput','fReason');
+  document.getElementById('fDowntime').value = '';
+  updateProgress();
+}
+
+/* ── RENDER TABLE ── */
+function renderTable() {
+  const body = document.getElementById('tBody');
+  document.getElementById('entryCount').textContent = entries.length;
+  if (!entries.length) { body.innerHTML='<div class="empty-row">No entries yet — add rows above</div>'; return; }
+  body.innerHTML = '';
+  entries.forEach(e => {
+    const r = document.createElement('div');
+    r.className = 'entry-row';
+    r.innerHTML = `
+      <div class="td"><span class="badge ${e.plant}">${e.plant}</span></div>
+      <div class="td">${fmtDate(e.date)}</div>
+      <div class="td" style="font-size:11px">${e.section.replace(/_/g,' ')}</div>
+      <div class="td">${e.machine}</div>
+      <div class="td">${e.reason}</div>
+      <div class="td"><span class="dt-val">${e.downtime}</span></div>
+      <div class="td"><button class="del-btn" onclick="delEntry(${e.id})">✕</button></div>
+    `;
+    body.appendChild(r);
+  });
+}
+
+function delEntry(id) {
+  entries = entries.filter(e=>e.id!==id);
+  renderTable();
+  showToast('info','🗑 Entry removed');
+}
+
+function fmtDate(d) {
+  if (!d) return '';
+  const [y,m,day] = d.split('-');
+  return `${day}-${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]}-${y}`;
+}
+
+/* ── SUBMIT ── */
+async function submitAll() {
+  if (!entries.length) { showToast('error','⚠ Queue is empty — add entries first'); return; }
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-18 0"/></svg> Sending ${entries.length} row(s)…`;
+
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuhiei9ptPSMzAkcdffCoBnDrTUG4iMEq4HIAgQWLZRZvNvT3QD1kypHmLeRHRdz2r/exec';
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({rows: entries})
+    });
+    showToast('success', `✅ ${entries.length} row(s) saved to sheet!`);
+    entries = [];
+    renderTable();
+  } catch(err) { showToast('error','❌ Network error: '+err.message); }
+
+  btn.classList.remove('loading');
+  btn.innerHTML=`<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit to Sheet`;
+}
+
+function clearForm() {
+  currentPlant='';
+  document.querySelectorAll('.plant-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('fPlant').value='';
+  document.getElementById('fDate').valueAsDate=new Date();
+  document.getElementById('fSection').innerHTML='<option value="">— Select plant first —</option>';
+  acClear('fMachineInput','fMachine'); acClear('fReasonInput','fReason');
+  document.getElementById('fDowntime').value='';
+  updateProgress();
+}
+
+function clearAll() {
+  if (!entries.length) return;
+  if (confirm(`Remove all ${entries.length} queued entries?`)) { entries=[]; renderTable(); showToast('info','🗑 Queue cleared'); }
+}
+
+/* ── TOAST ── */
+function showToast(type, msg) {
+  const t=document.getElementById('toast');
+  t.className='toast '+type;
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
